@@ -278,8 +278,6 @@ class DDIMSampler(object):
 
         img_out = torch.cat(img_out,dim=2)
 
-        print('img_out:',img_out.max())
-
         return img_out, intermediates    
 
 
@@ -379,7 +377,6 @@ class DDIMSampler(object):
 
         time_range = np.flip(timesteps)
         total_steps = timesteps.shape[0]
-        print(f"Running DDIM Sampling with {total_steps} timesteps")
 
         iterator = tqdm(time_range, desc='Decoding image', total=total_steps)
         x_dec = x_latent
